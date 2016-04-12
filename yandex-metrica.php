@@ -4,13 +4,16 @@ Plugin Name: Yandex Metrica
 Plugin URI: http://uysalmustafa.com/plugins/yandex-metrica
 Description: Best metrica plugin for the use Yandex Metrica in your WordPress site.
 Author: Mustafa Uysal
-Version: 1.1.2
+Version: 1.2
 Text Domain: yandex_metrica
 Domain Path: /languages/
 Author URI: http://uysalmustafa.com
 License: GPLv2 (or later)
 */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 require_once( dirname( __FILE__ ) . '/libs/wp-stack-plugin.php' );
 require_once( dirname( __FILE__ ) . '/libs/Yandex_Oauth.php' );
@@ -146,6 +149,7 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 		echo '<ol><li>' . __( 'If selected a new counter (recently created), please give a few hours for verification. Please be patient.', 'yandex_metrica' ) . '</li>';
 		echo '<li>' . __( 'Did you save options? You need to save options at least once after account confirmation.', 'yandex_metrica' ) . '</li>';
 		echo '<li>' . __( 'Are you sure you selected the correct counter? Please confirm.', 'yandex_metrica' ) . '</li>';
+		echo '<li>' . __( 'Did you change your Yandex password? If changed, you need to re-authorize this plugin.', 'yandex_metrica' ) . '</li>';
 		echo '<li>' . __( 'Temporary, connectivity problem!', 'yandex_metrica' ) . '</li><ol>';
 	}
 
