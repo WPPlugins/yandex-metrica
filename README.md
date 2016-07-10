@@ -1,27 +1,27 @@
-=== Yandex Metrica ===
+# Yandex Metrica #
 
 Contributors: m_uysl			
 Tags: yandex,metrica,stats,statistics,tools,analytics,analytics tool,metrika	
 Requires at least: 3.0		
-Tested up to: 4.5	
-Stable tag: 1.2	
+Tested up to: 4.6	
+Stable tag: 1.3	
 License: GPLv2 (or later)	
 
 Easy way to use Yandex Metrica in your WordPress site.
 
-== Description ==
+## Description ##
 
 Best Metrica plugin for the using Yandex Metrica in your WordPress site.
 
-= What is Metrica =
+### What is Metrica ###
 
 Metrica is an analytics tool like as google analytics.If you didn't hear metrica yet, you can [check official metrica](http://metrica.yandex.com/) page.
 
-= Что такое Метрика =
+### Что такое Метрика ###
 
 Яндекс Метрика - это система аналитики сайтов, так же как и Гугл Аналиткс. Вы можете посмотреть официальную страницу Яндекс Метрики (http://metrica.yandex.ru/)
 
-= Features =
+### Features ###
 
 - Easy to manage counter's  tracking options.
 - Role based user tracking
@@ -30,7 +30,7 @@ Metrica is an analytics tool like as google analytics.If you didn't hear metrica
 - Basic mode ready! If you don't want to give API access, you can try basic mode.
 - i18n support: Completely translation ready!
 
-= Особенности =
+### Особенности ###
 
 - Легкая настройка параметров отслеживания.
 - Отслеживание пользователей по ролям
@@ -40,17 +40,17 @@ Metrica is an analytics tool like as google analytics.If you didn't hear metrica
 - Поддержка локализации. Готовые переводы на английский, турецкий и русский языки.
 
 
-= Translations =
+### Translations ###
 
 * English (en_US), built-in
 * Turkish (tr_TR), native support
 * Russian (ru_RU), [oleg0789](https://profiles.wordpress.org/oleg0789) and Ксения Рыбка
 
-== Installation ==
+## Installation ##
 
 Extract the zip file and just drop the contents in the `wp-content/plugins/` directory of your WordPress installation and then activate the Plugin from admin's Plugins page.
 
-== Frequently Asked Questions ==
+## Frequently Asked Questions ##
 
 * What is metrica?
  - Metrica is a powerful analytics tool that provided by Yandex.
@@ -65,15 +65,19 @@ Extract the zip file and just drop the contents in the `wp-content/plugins/` dir
 *	Everything done, but metrica service doesn't work for me?
 	- Yandex Metrica plugin uses wp_footer hook for the adds necessary trancking code. Please, check your theme has wp_footer hook?
 	
-== Screenshots ==
+## Screenshots ##
 
 1. Select mode, basic mode for who don't want to use metrica api. But advanced mode recommended!
 2. Displaying graph with metrica results.
 3. Settings page.
 
-== Changelog ==
+## Changelog ##
 
-= 1.2 =
+### 1.3 ###
+ - Updated metrica tracking code
+ - New hash tracking option added
+
+### 1.2 ###
  - Improved error checking for API request
  - Possible connectivity case added
  - Minor tweaks
@@ -86,7 +90,7 @@ Extract the zip file and just drop the contents in the `wp-content/plugins/` dir
 #### 1.1.1 ####
  - Dashboard widget daily order fixed
  
-= 1.1 =
+### 1.1 ###
  - Dashboard widget UI improvements
  - Bug fixes
 
@@ -97,7 +101,7 @@ Extract the zip file and just drop the contents in the `wp-content/plugins/` dir
  - Closure function removed
  - Typo fix
  
-= 1.0 =
+### 1.0 ###
  - Metrica API integration
  - Backward compatibility mode
  - Tracking by user role
@@ -123,8 +127,8 @@ Extract the zip file and just drop the contents in the `wp-content/plugins/` dir
 
  - Initial release.
 
-== Upgrade Notice ==
+## Upgrade Notice ##
 
-= 1.0 =
+### 1.0 ###
 
 Including major changes, recommended update!
