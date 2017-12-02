@@ -1,12 +1,12 @@
 # Yandex Metrica #
 
-Contributors: m_uysl			
-Tags: yandex,metrica,stats,statistics,tools,analytics,analytics tool,metrika	
-Requires at least: 3.0		
-Tested up to: 4.7	
-Stable tag: 1.4.3				
-License: GPLv2 (or later)	
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Contributors:  m_uysl   
+Tags:  yandex,metrica,stats,statistics,tools,analytics,analytics tool,metrika  
+Requires at least:  3.8  
+Tested up to:  4.9  
+Stable tag:  1.6  
+License: GPLv2 (or later)  
+License URI: http://www.gnu.org/licenses/gpl-2.0.html  
 
 
 Easy way to use Yandex Metrica in your WordPress site.
@@ -43,26 +43,48 @@ Extract the zip file and just drop the contents in the `wp-content/plugins/` dir
 ## Frequently Asked Questions ##
 
 * What is metrica?
- - Metrica is a powerful analytics tool that provided by Yandex.
+	- Metrica is a powerful analytics tool that provided by Yandex.
+
 * Is it free?
- - Definitely, metrica service and this plugin totally  free.
+	- Definitely, metrica service and this plugin are totally free.
+
 * Can I see statistics on the WordPress dashboard?
-	- Yes, version 1.0 or higher versions support dashboard widget. But you need to use advanced mode. (Because this feature needs API access)
+	- Yes! (You have to use advanced mode, this feature needs API access)
+
 * I can see dashboard widget but no graph?
-	- If your counter hasn't any visitors or visits value it could be empty, but probably your counter not working correctly, Check counter status from official metrica site.
-* Localization issue?
-	- Yandex Metrica plugin is using native WordPress localization of the some piece of code. For example date, user roles etc...
-*	Everything done, but metrica service doesn't work for me?
-	- Yandex Metrica plugin uses wp_footer hook for the adds necessary trancking code. Please, check your theme has wp_footer hook?
+	- Probably your counter is not working correctly, please check counter status on the official metrica website. Sometimes we can't retrieve the statistical data via API, especially on the fresh counters.
+
+* Everything done, but metrica service doesn't work for me?
+	- Yandex Metrica plugin uses wp_footer hook for the adds necessary tracking code. Please, ensure your theme has wp_footer hook?
+
 	
 ## Screenshots ##
 
 1. Select mode, basic mode for who don't want to use metrica api. But advanced mode recommended!
+![Multiple Mode](https://ps.w.org/yandex-metrica/assets/screenshot-1.png)
+
 2. Displaying graph with metrica results.
+![Dashboard widget](https://ps.w.org/yandex-metrica/assets/screenshot-2.png)
+
 3. Settings page.
+![Settings page](https://ps.w.org/yandex-metrica/assets/screenshot-3.png)
+
 
 ## Changelog ##
 
+### 1.6 ###
+  - charting library changed. (Switched to Chart.js)
+  - daily stats using bar type
+  - minor tweaks
+
+### 1.5 ###
+  - Metrica API upgraded, fixes api related problems
+  - `sslverify` parameter set to true
+  - UI improvements
+  - Informer widget address update
+  - Widget: showing visitors fix. Props Эльвира Капитонова
+  - requires at least WordPress 3.7
+  
 ### 1.4.3 ###
   - minor bug fix about HTTP request
   
@@ -132,3 +154,7 @@ Extract the zip file and just drop the contents in the `wp-content/plugins/` dir
 ### 1.0 ###
 
 Including major changes, recommended update!
+
+### 1.5 ###
+
+Metrica api upgraded, if you get authentication related problems reset plugin settings and connect to API again (that will generate new token)
