@@ -4,7 +4,7 @@ Plugin Name: Yandex Metrica
 Plugin URI: http://uysalmustafa.com/plugins/yandex-metrica
 Description: Best metrica plugin for the use Yandex Metrica in your WordPress site.
 Author: Mustafa Uysal
-Version: 1.6
+Version: 1.6.1
 Text Domain: yandex-metrica
 Domain Path: /languages/
 Author URI: http://uysalmustafa.com
@@ -51,7 +51,6 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 
 		$this->hook( 'admin_menu' );
 		$this->hook( 'wp_footer' ); // using wp_footer for adding tracking code. If you theme don't have it, this plugin can't track your site.
-		$this->hook( 'admin_head', 'yandex_metrica_js' );
 
 		if ( $this->is_authorized() ) {
 			self::$metrica_api = new Yandex_Metrica( $this->options["access_token"] );
@@ -168,43 +167,6 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 	}
 
 
-	public function yandex_metrica_js() {
-		?>
-		<script type="text/javascript">
-			jQuery(document).ready(function ($) {
-				jQuery('#yandex_metrica_widget h3.hndle span').append('<span class="postbox-title-action"><a href="http://metrica.yandex.com" class="edit-box open-box"><?php _e('View Full Report', 'yandex-metrica');?></a></span>');
-
-				$(document).on("change", "#period", function () {
-
-					jQuery.ajax({
-						type : 'post',
-						url  : 'admin-ajax.php',
-						cache: false,
-						data : {
-							action     : 'metrica_actions',
-							period     : $(this).val(),
-							_ajax_nonce: '<?php echo wp_create_nonce("yandex-metrica-nonce");?>'
-
-						},
-
-						beforeSend: function () {
-							jQuery("#metricaloading").html('<img src="<?php echo admin_url("images/wpspin_light.gif")?>" />').show();
-						},
-
-						success: function (html) {
-							//console.log(html);
-							jQuery("#metricaloading").hide();
-							jQuery('#yandex_metrica_widget .inside').html(html);
-							return true;
-						}
-
-					});
-				});
-			});
-		</script>
-	<?php
-	}
-
 	public function dashboard_chart_js() {
 		wp_enqueue_script( 'jquery' );
 		$statical_data =  self::$metrica_api->get_counter_statistics( $this->options["counter_id"], $this->start_date, $this->end_date, "daily" );
@@ -230,7 +192,7 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 
 	public function enqueue() {
 		if ( self::$metrica_api->is_valid_counter( $this->options["counter_id"] ) ) {
-			wp_enqueue_script( 'chart', plugins_url( "js/Chart.min.js", __FILE__ ) );
+			wp_enqueue_script( 'yandex-metrica-chart', plugins_url( "js/Chart.min.js", __FILE__ ) );
 		}
 	}
 
