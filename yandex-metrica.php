@@ -4,7 +4,7 @@ Plugin Name: Yandex Metrica
 Plugin URI: http://uysalmustafa.com/plugins/yandex-metrica
 Description: Best metrica plugin for the use Yandex Metrica in your WordPress site.
 Author: Mustafa Uysal
-Version: 1.6.3
+Version: 1.7
 Text Domain: yandex-metrica
 Domain Path: /languages/
 Author URI: http://uysalmustafa.com
@@ -78,6 +78,8 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 			'untrack-roles'       => array( "administrator" ),
 			'widget-access-roles' => array( "administrator" ),
 			'backward'            => false,
+			'new_yandex_code'     => true, // @since 1.7,
+			'tracker-address'     => ""
 		);
 		return wp_parse_args( get_option( self::OPTION ), $defaults );
 	}
@@ -247,11 +249,13 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 	public function wp_footer() {
 		if ( ! empty( $this->options['counter_id'] ) ) {
 
+			$tracker_file = $this->options["new_yandex_code"] === true ? "tracker-js-new.php" : "tracker-js.php";
+
 			if ( $this->options["track-logged-in"] === true && ( is_user_logged_in() && ! $this->current_user_has_access( $this->options["untrack-roles"] ) ) || ( ! is_user_logged_in() ) ) {
-				include( dirname( __FILE__ ) . '/templates/tracker-js.php' );
+				include( dirname( __FILE__ ) . '/templates/' . $tracker_file );
 			}
 			elseif ( $this->options["track-logged-in"] === false && ! is_user_logged_in() ) {
-				include( dirname( __FILE__ ) . '/templates/tracker-js.php' );
+				include( dirname( __FILE__ ) . '/templates/' . $tracker_file );
 			}
 		}
 	}
