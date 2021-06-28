@@ -4,7 +4,7 @@ Plugin Name: Yandex Metrica
 Plugin URI: https://github.com/mustafauysal/yandex-metrica
 Description: The best Yandex Metrica plugin for WordPress.
 Author: Mustafa Uysal
-Version: 1.9
+Version: 1.9.1
 Text Domain: yandex-metrica
 Domain Path: /languages/
 Author URI: https://uysalmustafa.com
@@ -175,7 +175,7 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 
 	public function dashboard_chart_js() {
 		wp_enqueue_script( 'jquery' );
-		wp_enqueue_script( 'yandex-metrica-chart', plugins_url( "js/chart.min.js", __FILE__ ), array(), '3.4.0' );
+		wp_enqueue_script( 'yandex-metrica-chart', plugins_url( "js/Chart.min.js", __FILE__ ), array(), '3.4.0' );
 
 		$statical_data = self::$metrica_api->get_counter_statistics( $this->options["counter_id"], $this->start_date, $this->end_date, "daily" );
 
