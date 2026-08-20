@@ -1,10 +1,10 @@
 === Yandex Metrica ===
-
-Contributors: m_uysl, ildarkhasanshin
-Tags: yandex,metrica,stats,statistics,tools,analytics,analytics tool,metrika
-Requires at least: 3.8
-Tested up to: 5.9
-Stable tag: 1.9.2
+Contributors: m_uysl
+Tags: yandex, metrica, metrika, stats, analytics
+Requires at least: 5.0
+Tested up to: 7.1
+Stable tag: 2.0.3
+Requires PHP: 5.6
 License: GPLv2 (or later)
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,16 +17,16 @@ The best Yandex Metrica plugin for WordPress.
 
 = What is Metrica =
 
-Metrica is an analytics tool like just like google analytics. You can learn more about from [official website] (https://metrica.yandex.com).
+Metrica is an analytics tool like just like google analytics. You can learn more about from [official website](https://metrica.yandex.com).
 
 
 = Features =
 
 - Easy to manage counter's  tracking options.
 - Role based user tracking
-- Dashboard widget that displaying metrica graphic, summary of site usage, top pages etc..
+- Dashboard widget that displays Metrica graphics,, summary of site usage, top pages etc..
 - Role based user access for the displaying dashboard widget
-- Basic mode ready! If you don't want to give API access, you can try basic mode.
+- Basic mode is ready! If you don't want to give API access, you can try basic mode.
 - i18n support: Completely translation ready!
 
 
@@ -36,9 +36,24 @@ Metrica is an analytics tool like just like google analytics. You can learn more
 * Turkish (tr_TR), native support
 * Russian (ru_RU), [oleg0789](https://profiles.wordpress.org/oleg0789) and Ксения Рыбка
 
+= Contributing =
+Pull requests are welcome on [Github](https://github.com/mustafauysal/yandex-metrica)
+
+__If you like Yandex Metrica, then consider checking out my other projects:__
+
+* <a href="https://handyplugins.co/magic-login-pro/" rel="friend">Magic Login Pro</a> – Easy, secure, and passwordless authentication for WordPress.
+* <a href="https://handyplugins.co/sessionquota-pro/" rel="friend">SessionQuota Pro</a> – Limit concurrent sessions in WordPress.
+* <a href="https://handyplugins.co/stream-integration-pro/" rel="friend">Stream Integration Pro</a> – Upload, sync, restore, and manage WordPress videos with Cloudflare Stream.
+* <a href="https://handyplugins.co/easy-text-to-speech/" rel="friend">Easy Text-to-Speech</a> – Convert written content into high-quality synthesized speech for WordPress.
+* <a href="https://handyplugins.co/handywriter/" rel="friend">Handywriter</a> – AI-powered writing assistant for WordPress.
+* <a href="https://handyplugins.co/paddlepress-pro/" rel="friend">PaddlePress PRO</a> – Paddle plugin for WordPress.
+* <a href="https://handyplugins.co/wp-accessibility-toolkit/" rel="friend">WP Accessibility Toolkit</a> – Tools to help make your WordPress site more accessible.
+* <a href="https://poweredcache.com/" rel="friend">Powered Cache</a> – Caching and optimization for WordPress to help improve PageSpeed and Core Web Vitals.
+
+
 == Installation ==
 
-Extract the zip file and just drop the contents in the `wp-content/plugins/` directory of your WordPress installation and then activate the Plugin from admin's Plugins page.
+Extract the zip file, and place the contents in the `wp-content/plugins/` directory of your WordPress installation and then activate the Plugin from admin's Plugins page.
 
 == Frequently Asked Questions ==
 
@@ -52,10 +67,10 @@ Definitely, metrica service and this plugin are totally free.
 Yes! (You have to use advanced mode, this feature needs API access)
 
 = I can see dashboard widget but no graph? =
-Probably your counter is not working correctly, please check counter status on the official metrica website. Sometimes we can't retrieve the statistical data via API, especially on the fresh counters.
+It's likely that your counter is not working correctly, please check counter status on the official metrica website. Sometimes we can't retrieve the statistical data via API, especially on the fresh counters.
 
 = Everything done, but metrica service doesn't work for me? =
-Yandex Metrica plugin uses wp_head hook for the adds necessary tracking code. Please, ensure your theme has wp_footer hook?
+Yandex Metrica plugin uses wp_head hook for the adds necessary tracking code. Please ensure that your theme has a wp_footer hook.
 
 == Screenshots ==
 
@@ -64,6 +79,31 @@ Yandex Metrica plugin uses wp_head hook for the adds necessary tracking code. Pl
 3. Settings page.
 
 == Changelog ==
+
+= 2.0.3 (Apr 22, 2026) =
+  - Harden dashboard widget AJAX access checks
+  - Improve escaping for tracker and dashboard output
+  - Bump tested WordPress version to 7.0
+
+= 2.0.2 (Feb 23, 2025) =
+  - Fix authorization issue
+  - Bump tested WP version to 6.7
+
+= 2.0.1 (May 15, 2024) =
+  - Bump tested WP version to 6.5
+  
+= 2.0 (October 18, 2023) =
+  - Dashboad widget improvements
+  - Improved accuracy of the stats
+  - Added encryption for the access token
+  - Fix jQuery deprecations
+  - Bump required WP version to 5.0
+  - Tested with WordPress 6.4
+
+= 1.9.3 (November 6, 2022) =
+  - minor tweaks & improvements
+  - Added uninstaller
+  - tested with WordPress 6.1
 
 = 1.9.2 =
   - fix valid counter control

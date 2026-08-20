@@ -7,7 +7,7 @@ class Yandex_Metrica {
 
 	private $access_token;
 	public $error;
-	const TRANSIENT_VERSION = '1.5';
+	const TRANSIENT_VERSION = '1.6';
 
 	/**
 	 * @param string $access_token
@@ -188,12 +188,12 @@ class Yandex_Metrica {
 			}
 
 			$total = array(
-				'pageviews'    => $response['totals'][0][0],
-				'visits'       => $response['totals'][0][1],
-				'visitors'     => $response['totals'][0][2],
-				'new_visitors' => $response['totals'][0][3],
-				'page_depth'   => $response['totals'][0][4],
-				'duration'     => $response['totals'][0][5],
+				'pageviews'    => ( isset( $response['totals'][0] ) ? absint( array_sum( $response['totals'][0] ) ) : 0 ),
+				'visits'       => ( isset( $response['totals'][1] ) ? absint( array_sum( $response['totals'][1] ) ) : 0 ),
+				'visitors'     => ( isset( $response['totals'][2] ) ? absint( array_sum( $response['totals'][2] ) ) : 0 ),
+				'new_visitors' => ( isset( $response['totals'][3] ) ? floatval( array_sum( $response['totals'][3] ) / count( $response['totals'][3] ) ) : 0 ),
+				'page_depth'   => ( isset( $response['totals'][4] ) ? floatval( array_sum( $response['totals'][4] ) / count( $response['totals'][4] ) ) : 0 ),
+				'duration'     => ( isset( $response['totals'][5] ) ? floatval( array_sum( $response['totals'][5] ) / count( $response['totals'][5] ) ) : 0 ),
 			);
 
 			$stats = array(
@@ -236,7 +236,7 @@ class Yandex_Metrica {
 
 			foreach ( $popular_content_result['data'] as $data_key => $data ) {
 				$popular_content[ $data_key ]['url']       = $data['dimensions'][0]['name'];
-				$popular_content[ $data_key ]['pageviews'] = $popular_content_result['totals'][0][ $data_key ];
+				$popular_content[ $data_key ]['pageviews'] = ( isset( $data['metrics'][0] ) ? array_sum( $data['metrics'][0]) : 0 );
 				if ( count( $popular_content ) >= $per_page ) {
 					break;
 				}
@@ -272,7 +272,7 @@ class Yandex_Metrica {
 
 			foreach ( $top_referrers_result['data'] as $data_key => $data ) {
 				$top_referrers[ $data_key ]['url']    = $data['dimensions'][0]['name'];
-				$top_referrers[ $data_key ]['visits'] = $top_referrers_result['totals'][0][ $data_key ];
+				$top_referrers[ $data_key ]['visits'] = ( isset( $data['metrics'][0] ) ? array_sum( $data['metrics'][0]) : 0 );
 				if ( count( $top_referrers ) >= $per_page ) {
 					break;
 				}
